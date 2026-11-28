@@ -1,0 +1,27 @@
+
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "glow-and-wax-boutique",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "exclude": [
+      ".git",
+      "src",
+      "wrangler.jsonc",
+      "README.md",
+      "DESIGN.md",
+      "screen.png"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "glow-wax-db",
+      "database_id": "dfc5e87d-9fab-4f5b-8db9-428b920c9807"
+    }
+  ]
+}
