@@ -1015,14 +1015,52 @@
   }
 
   // Concierge submit simulation
+    // Save consultation details to D1 database
   const conciergeForm = document.getElementById('concierge-form');
+
   if (conciergeForm) {
-    conciergeForm.addEventListener('submit', (e) => {
+    conciergeForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      alert('Thank you for contacting the Glow & Wax Sommelier salon. We will reply within 4 hours with your scent flight confirmation.');
-      conciergeForm.reset();
+
+      const submitButton = conciergeForm.querySelector('button[type="submit"]');
+      const originalText = submitButton.textContent;
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
+
+      const payload = {
+        customer_name: document.getElementById('customer_name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        purpose: document.getElementById('purpose').value,
+        message: document.getElementById('message').value.trim()
+      };
+
+      try {
+        const response = await fetch('/api/consultations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || 'Unable to send your request.');
+        }
+
+        alert('Thank you! Your consultation request has been received.');
+        conciergeForm.reset();
+
+      } catch (error) {
+        alert(error.message || 'Something went wrong. Please try again.');
+
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = originalText;
+      }
     });
   }
+  
 
   // Add to Bag toast interaction
   document.querySelectorAll('.add-to-bag-btn').forEach(btn => {
