@@ -822,17 +822,15 @@
 <form class="space-y-space-sm" id="concierge-form">
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
 <div>
-<label class="font-label-sm text-[11px] uppercase text-outline-variant block mb-1">Your Full Name</label>
-<input class="w-full bg-surface-container-highest/20 px-space-sm py-2 rounded-DEFAULT text-surface-bright font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="Elena Rostova" required="" type="text"/>
+<label for="customer_name" class="font-label-sm text-[11px] uppercase text-outline-variant block mb-1">Your Full Name</label>
+<input id="customer_name" name="customer_name" class="w-full bg-surface-container-highest/20 px-space-sm py-2 rounded-DEFAULT text-surface-bright font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="Elena Rostova" required="" type="text"/>
+<div>
+<label for="email" class="font-label-sm text-[11px] uppercase text-outline-variant block mb-1">Email Address</label>
+<input id="email" name="email" class="w-full bg-surface-container-highest/20 px-space-sm py-2 rounded-DEFAULT text-surface-bright font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="elena@sanctuary.com" required="" type="email"/>
 </div>
 <div>
-<label class="font-label-sm text-[11px] uppercase text-outline-variant block mb-1">Email Address</label>
-<input class="w-full bg-surface-container-highest/20 px-space-sm py-2 rounded-DEFAULT text-surface-bright font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="elena@sanctuary.com" required="" type="email"/>
-</div>
-</div>
-<div>
-<label class="font-label-sm text-[11px] uppercase text-outline-variant block mb-1">Inquiry Purpose</label>
-<select class="w-full bg-surface-container-highest/20 px-space-sm py-2 rounded-DEFAULT text-surface-bright font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container">
+<label for="purpose" class="font-label-sm text-[11px] uppercase text-outline-variant block mb-1">Inquiry Purpose</label>
+<select id="purpose" name="purpose" class="w-full bg-surface-container-highest/20 px-space-sm py-2 rounded-DEFAULT text-surface-bright font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container">
 <option class="text-inverse-surface" value="private-home">Private Residence Scent Zoning</option>
 <option class="text-inverse-surface" value="wedding">Wedding Favors &amp; Custom Votives (50+ units)</option>
 <option class="text-inverse-surface" value="wholesale">Boutique Wholesale &amp; Hospitality Stockist</option>
@@ -840,9 +838,8 @@
 </select>
 </div>
 <div>
-<label class="font-label-sm text-[11px] uppercase text-outline-variant block mb-1">Tell Us About Your Vision</label>
-<textarea class="w-full bg-surface-container-highest/20 px-space-sm py-2 rounded-DEFAULT text-surface-bright font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="Preferred scent families, timeline, or space dimensions..." rows="2"></textarea>
-</div>
+<label for="message" class="font-label-sm text-[11px] uppercase text-outline-variant block mb-1">Tell Us About Your Vision</label>
+<textarea id="message" name="message" class="w-full bg-surface-container-highest/20 px-space-sm py-2 rounded-DEFAULT text-surface-bright font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="Preferred scent families, timeline, or space dimensions..." rows="2" required></textarea>
 <button class="w-full bg-primary-container hover:bg-primary-fixed-dim text-on-primary-container py-space-sm rounded-DEFAULT font-label-lg text-label-lg font-semibold uppercase tracking-wider transition-colors shadow-md" type="submit">
                 Schedule Private Consultation
               </button>
