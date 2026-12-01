@@ -1,0 +1,7 @@
+.git/
+src/
+wrangler.jsonc
+README.md
+DESIGN.md
+screen.png
+.assetsignore
