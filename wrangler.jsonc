@@ -7,15 +7,7 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"],
-    "exclude": [
-      ".git",
-      "src",
-      "wrangler.jsonc",
-      "README.md",
-      "DESIGN.md",
-      "screen.png"
-    ]
+    "run_worker_first": ["/api/*"]
   },
   "d1_databases": [
     {
